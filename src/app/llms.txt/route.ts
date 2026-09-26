@@ -4,7 +4,7 @@ import { faqItems } from "@/data/faq";
 import { aeoSnippets, localArea, seoPages } from "@/data/seo-content";
 import { services } from "@/data/services";
 import { pageUrl } from "@/lib/seo";
-import { site } from "@/lib/site";
+import { googleMapsPlaceUrl, site } from "@/lib/site";
 
 export const revalidate = 86400;
 
@@ -38,7 +38,7 @@ Firmă de montaj și service aer condiționat (climatizare) activă în ${localA
 - WhatsApp: da (link pe pagina Contact)
 - Program: ${site.hours}
 - Adresă: ${site.address}, ${site.postalAddress.postalCode}
-- Hartă: ${site.map.googleMapsUrl}
+- Hartă Google Maps: ${googleMapsPlaceUrl()}
 - Formular: ${pageUrl("/contact")}
 
 ## Servicii principale

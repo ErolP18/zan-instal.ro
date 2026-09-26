@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { googleMapsEmbedUrl, googleMapsPlaceUrl, site } from "@/lib/site";
 
 export function SiteMapSection() {
-  const { placeQuery, label, googleMapsUrl, embedZoom } = site.map;
-  const embedSrc = `https://maps.google.com/maps?q=${encodeURIComponent(placeQuery)}&hl=ro&z=${embedZoom}&output=embed`;
+  const { label } = site.map;
 
   return (
     <section className="border-t border-border bg-bg-elevated" aria-labelledby="map-heading">
@@ -23,7 +22,7 @@ export function SiteMapSection() {
             <p className="mt-2 text-sm font-medium text-text">{label}</p>
           </div>
           <a
-            href={googleMapsUrl}
+            href={googleMapsPlaceUrl()}
             target="_blank"
             rel="noopener noreferrer"
             className="shrink-0 text-sm font-semibold text-cool hover:underline"
@@ -36,7 +35,7 @@ export function SiteMapSection() {
       <div className="relative w-full border-y border-border bg-[#e8e6e2]">
         <iframe
           title={`Hartă — ${label}`}
-          src={embedSrc}
+          src={googleMapsEmbedUrl()}
           className="block h-[min(52vh,18rem)] w-full border-0 sm:h-80 lg:h-96"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
