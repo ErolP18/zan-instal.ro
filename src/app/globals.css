@@ -1,26 +1,79 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f8f6f2;
+  --bg-elevated: #ffffff;
+  --text: #141413;
+  --text-soft: #5a5852;
+  --border: #e4e0d8;
+  --accent: #cf4f1a;
+  --accent-soft: #f3e4dc;
+  --cool: #2a4d66;
+  --cool-soft: #e8eef3;
+  --shadow: 0 18px 50px -28px rgba(20, 20, 19, 0.45);
+  --shadow-sm: 0 8px 24px -16px rgba(20, 20, 19, 0.25);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-text: var(--text);
+  --color-text-soft: var(--text-soft);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-cool: var(--cool);
+  --color-cool-soft: var(--cool-soft);
+  --font-sans: var(--font-onest);
+  --font-display: var(--font-bricolage);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-onest), system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: var(--accent-soft);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer utilities {
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .font-display {
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+  }
+
+  .surface {
+    @apply rounded-2xl border border-border bg-bg-elevated;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .dot-grid {
+    background-image: radial-gradient(
+      circle at 1px 1px,
+      color-mix(in srgb, var(--text) 7%, transparent) 1px,
+      transparent 0
+    );
+    background-size: 22px 22px;
+  }
+
+  .gallery-scroll {
+    scrollbar-width: none;
+  }
+
+  .gallery-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
 }
