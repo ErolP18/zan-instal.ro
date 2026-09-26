@@ -1,6 +1,6 @@
 export const site = {
   name: "ZAN Instal",
-  legalName: "ZAN Instal",
+  legalName: "ZAN Instal SRL",
   domain: "zan-instal.ro",
   url: "https://zan-instal.ro",
   tagline:
@@ -12,18 +12,24 @@ export const site = {
   email: "zaninstalsrl@gmail.com",
   emailHref: "mailto:zaninstalsrl@gmail.com",
   whatsapp: "40741949886",
-  address: "Timișoara și județul Timiș",
+  address: "Strada Principală, Bulgaruș, județul Timiș",
   hours: "Luni–Vineri, 08:00–18:00",
   founded: "2018",
+  postalAddress: {
+    street: "Strada Principală",
+    locality: "Bulgaruș",
+    postalCode: "307241",
+    county: "Timiș",
+    country: "RO",
+  },
   map: {
-    /** Actualizează când ai adresă sediu / punct de lucru */
-    label: "Timișoara, județul Timiș",
-    lat: 45.7489,
-    lng: 21.2087,
+    label: "ZAN Instal SRL — Strada Principală, Bulgaruș",
+    placeQuery: "Zan Instal SRL, Strada Principala, 307241 Bulgăruș",
     googleMapsUrl:
-      "https://www.google.com/maps/search/?api=1&query=Timi%C8%99oara%2C+Rom%C3%A2nia",
-    /** bbox OSM: vest, sud, est, nord */
-    embedBbox: "20.85,45.66,21.38,45.82",
+      "https://www.google.com/maps?q=Zan+Instal+SRL,+Strada+Principala,+307241+Bulg%C4%83ru%C8%99&ftid=0x47451b30d2781647:0x45c3b0c4db23d463&entry=gps",
+    lat: 45.7109,
+    lng: 21.4094,
+    embedZoom: 16,
   },
 } as const;
 

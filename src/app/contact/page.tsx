@@ -51,8 +51,12 @@ export default function ContactPage() {
                 <dd className="mt-1">{site.hours}</dd>
               </div>
               <div>
-                <dt className="font-medium text-text-soft">Zonă deservită</dt>
+                <dt className="font-medium text-text-soft">Adresă</dt>
                 <dd className="mt-1">{site.address}</dd>
+              </div>
+              <div>
+                <dt className="font-medium text-text-soft">Zonă deservită</dt>
+                <dd className="mt-1">Timișoara și județul Timiș</dd>
               </div>
             </dl>
             <a

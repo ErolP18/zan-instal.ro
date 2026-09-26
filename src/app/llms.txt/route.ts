@@ -37,6 +37,8 @@ Firmă de montaj și service aer condiționat (climatizare) activă în ${localA
 - Email: ${site.email}
 - WhatsApp: da (link pe pagina Contact)
 - Program: ${site.hours}
+- Adresă: ${site.address}, ${site.postalAddress.postalCode}
+- Hartă: ${site.map.googleMapsUrl}
 - Formular: ${pageUrl("/contact")}
 
 ## Servicii principale

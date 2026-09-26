@@ -117,10 +117,11 @@ export function localBusinessJsonLd() {
     paymentAccepted: "Cash, Transfer bancar",
     address: {
       "@type": "PostalAddress",
-      addressLocality: localArea.locality,
-      addressRegion: localArea.county,
-      postalCode: localArea.postalCode,
-      addressCountry: localArea.countryCode,
+      streetAddress: site.postalAddress.street,
+      addressLocality: site.postalAddress.locality,
+      addressRegion: site.postalAddress.county,
+      postalCode: site.postalAddress.postalCode,
+      addressCountry: site.postalAddress.country,
     },
     geo: {
       "@type": "GeoCoordinates",
