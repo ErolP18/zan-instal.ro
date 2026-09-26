@@ -24,17 +24,19 @@ export const site = {
   },
   map: {
     label: "ZAN Instal SRL — Strada Principală, Bulgaruș",
-    /** CID Google Maps (din listing-ul firmei — link stabil, fără parametri de sesiune) */
-    googleCid: "5027055968612242531",
-    lat: 45.7109,
-    lng: 21.4094,
+    /** Identificator loc Google Maps (pin listing — fără parametri de sesiune). */
+    googleFtid: "0x47451b30d2781647:0x45c3b0c4db23d463",
+    /** Coordonate pin (din listing-ul Google, aliniat cu ftid). */
+    lat: 45.7736192,
+    lng: 21.2271104,
     embedZoom: 16,
   },
 } as const;
 
 /** Link curat către firma pe Google Maps (navigare / indicații). */
 export function googleMapsPlaceUrl(): string {
-  return `https://www.google.com/maps?cid=${site.map.googleCid}`;
+  const query = `${site.legalName}, ${site.postalAddress.street}, ${site.postalAddress.postalCode} ${site.postalAddress.locality}`;
+  return `https://www.google.com/maps?q=${encodeURIComponent(query)}&ftid=${site.map.googleFtid}&entry=gps`;
 }
 
 /** Link alternativ (căutare), dacă CID nu se deschide pe un device. */
@@ -43,11 +45,10 @@ export function googleMapsSearchUrl(): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }
 
-/** Embed iframe — coordonate + nume (fără URL-uri copiate din app cu g_ep / skid). */
+/** Embed iframe — doar coordonatele pinului (textul în q mută pinul). */
 export function googleMapsEmbedUrl(): string {
   const { lat, lng, embedZoom } = site.map;
-  const label = `${site.legalName}, ${site.postalAddress.street}, ${site.postalAddress.locality}`;
-  return `https://maps.google.com/maps?q=${encodeURIComponent(label)}@${lat},${lng}&hl=ro&z=${embedZoom}&output=embed`;
+  return `https://maps.google.com/maps?q=${lat},${lng}&hl=ro&z=${embedZoom}&output=embed`;
 }
 
 export const nav = [
