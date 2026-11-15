@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+.cursor
+.vscode
+coverage
+Dockerfile
+.dockerignore
