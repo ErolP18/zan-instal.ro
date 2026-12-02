@@ -47,10 +47,10 @@ ${serviceList}
 
 ## Pagini site
 
-- Acasă: ${pageUrl("/")} — ${seoPages.home.description}
-- Servicii: ${pageUrl("/servicii")}
-- Lucrări (galerie foto): ${pageUrl("/lucrari")}
-- Contact: ${pageUrl("/contact")}
+- [Acasă](${pageUrl("/")}): ${seoPages.home.description}
+- [Servicii](${pageUrl("/servicii")}): ${seoPages.servicii.description}
+- [Lucrări (galerie foto)](${pageUrl("/lucrari")}): ${seoPages.lucrari.description}
+- [Contact](${pageUrl("/contact")}): ${seoPages.contact.description}
 
 ## Răspunsuri frecvente (AEO)
 
