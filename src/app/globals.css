@@ -6,7 +6,7 @@
   --text: #141413;
   --text-soft: #5a5852;
   --border: #e4e0d8;
-  --accent: #cf4f1a;
+  --accent: #b34315;
   --accent-soft: #f3e4dc;
   --cool: #2a4d66;
   --cool-soft: #e8eef3;
@@ -24,6 +24,7 @@
   --color-accent-soft: var(--accent-soft);
   --color-cool: var(--cool);
   --color-cool-soft: var(--cool-soft);
+  --color-paper: var(--bg-elevated);
   --font-sans: var(--font-onest);
   --font-display: var(--font-bricolage);
 }
