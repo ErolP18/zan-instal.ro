@@ -109,7 +109,7 @@ export function localBusinessJsonLd() {
     alternateName: ["ZAN Instal Timișoara", "Montaj climatizare Timiș"],
     description: aeoSnippets.whatWeDo,
     url: site.url,
-    telephone: site.phone.replace(/\s/g, ""),
+    telephone: site.phoneHref.replace("tel:", ""),
     email: site.email,
     image: [`${site.url}/images/lucrari/lucrare-06.jpg`],
     priceRange: "$$",
@@ -141,7 +141,7 @@ export function localBusinessJsonLd() {
       {
         "@type": "ContactPoint",
         contactType: "customer service",
-        telephone: site.phone.replace(/\s/g, ""),
+        telephone: site.phoneHref.replace("tel:", ""),
         email: site.email,
         areaServed: localArea.regionCode,
         availableLanguage: ["Romanian"],
