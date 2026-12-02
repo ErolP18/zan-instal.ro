@@ -48,7 +48,7 @@ export function createPageMetadata({
       description,
       images: [
         {
-          url: "/images/lucrari/lucrare-06.jpg",
+          url: "/images/og-zan-instal.jpg",
           width: 1200,
           height: 630,
           alt: "Montaj aer condiționat Timișoara — unități pe clădire publică",
@@ -59,7 +59,7 @@ export function createPageMetadata({
       card: "summary_large_image",
       title,
       description,
-      images: ["/images/lucrari/lucrare-06.jpg"],
+      images: ["/images/og-zan-instal.jpg"],
     },
     robots: noIndex
       ? { index: false, follow: false }
