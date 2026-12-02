@@ -15,10 +15,10 @@ export function SiteFooter() {
         </div>
         <div>
           <p className="text-sm font-medium text-text">Pagini</p>
-          <ul className="mt-3 space-y-2 text-sm text-text-soft">
+          <ul className="mt-2 space-y-1 text-sm text-text-soft">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="hover:text-accent">
+                <Link href={item.href} className="inline-block py-1 hover:text-accent">
                   {item.label}
                 </Link>
               </li>
@@ -29,7 +29,7 @@ export function SiteFooter() {
           <p className="text-sm font-medium text-text">Contact</p>
           <ul className="mt-3 space-y-2 text-sm">
             <li>
-              <a href={site.emailHref} className="text-text-soft hover:text-accent">
+              <a href={site.emailHref} className="inline-block py-1 text-text-soft hover:text-accent">
                 {site.email}
               </a>
             </li>

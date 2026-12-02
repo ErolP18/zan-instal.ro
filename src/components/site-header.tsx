@@ -52,7 +52,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 sm:gap-3">
           <a
             href={site.phoneHref}
-            className="max-w-[9.5rem] truncate text-xs font-semibold text-cool hover:underline sm:max-w-none sm:text-sm"
+            className="inline-block max-w-[9.5rem] truncate py-1.5 text-xs font-semibold text-cool hover:underline sm:max-w-none sm:text-sm"
           >
             {site.phone}
           </a>

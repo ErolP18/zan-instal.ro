@@ -25,7 +25,7 @@ export function SiteMapSection() {
             href={googleMapsPlaceUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="shrink-0 text-sm font-semibold text-cool hover:underline"
+            className="inline-block shrink-0 py-1 text-sm font-semibold text-cool hover:underline"
           >
             Deschide în Google Maps
           </a>
@@ -44,7 +44,7 @@ export function SiteMapSection() {
       </div>
 
       <p className="container-site pb-10 pt-4 text-center text-xs text-text-soft lg:pb-12">
-        <Link href="/contact" className="hover:text-cool hover:underline">
+        <Link href="/contact" className="inline-block py-1.5 hover:text-cool hover:underline">
           Contact & ofertă
         </Link>
       </p>

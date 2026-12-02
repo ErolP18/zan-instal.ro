@@ -31,7 +31,7 @@ export default function HomePage() {
           </h2>
           <Link
             href="/lucrari"
-            className="text-sm font-medium text-cool hover:underline"
+            className="inline-block py-1 text-sm font-medium text-cool hover:underline"
           >
             Galerie completă
           </Link>

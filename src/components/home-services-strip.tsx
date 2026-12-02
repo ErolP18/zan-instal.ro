@@ -13,7 +13,7 @@ export function HomeServicesStrip() {
             </p>
             <Link
               href="/servicii"
-              className="mt-5 inline-block text-sm font-semibold text-cool hover:underline"
+              className="mt-4 inline-block py-1 text-sm font-semibold text-cool hover:underline"
             >
               Toate serviciile
             </Link>
@@ -24,7 +24,7 @@ export function HomeServicesStrip() {
               <li key={service.id} className="border-t border-border pt-5">
                 <Link
                   href={`/servicii#${service.id}`}
-                  className="font-display text-lg font-semibold text-text hover:text-accent"
+                  className="inline-block py-0.5 font-display text-lg font-semibold text-text hover:text-accent"
                 >
                   {service.title}
                 </Link>

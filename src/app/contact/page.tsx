@@ -41,7 +41,7 @@ export default function ContactPage() {
               <div>
                 <dt className="font-medium text-text-soft">Email</dt>
                 <dd className="mt-1">
-                  <a href={site.emailHref} className="hover:text-accent">
+                  <a href={site.emailHref} className="inline-block py-1 hover:text-accent">
                     {site.email}
                   </a>
                 </dd>
