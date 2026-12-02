@@ -36,7 +36,7 @@ export default function HomePage() {
             Galerie completă
           </Link>
         </div>
-        <WorksSlideshow photos={projectPhotos} autoplayMs={7500} />
+        <WorksSlideshow photos={projectPhotos} autoplayMs={7500} eagerFirst={false} />
       </section>
 
       <section className="container-site border-t border-border py-16 lg:py-20">

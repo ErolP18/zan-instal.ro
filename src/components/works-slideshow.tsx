@@ -9,12 +9,15 @@ type WorksSlideshowProps = {
   /** Pauză între slide-uri; 0 = fără autoplay */
   autoplayMs?: number;
   className?: string;
+  /** Prima imagine e LCP (true) sau e sub fold și se încarcă leneș (false). */
+  eagerFirst?: boolean;
 };
 
 export function WorksSlideshow({
   photos,
   autoplayMs = 7000,
   className = "",
+  eagerFirst = true,
 }: WorksSlideshowProps) {
   const [index, setIndex] = useState(0);
   const [hovering, setHovering] = useState(false);
@@ -83,7 +86,8 @@ export function WorksSlideshow({
                 fill
                 className="object-cover"
                 sizes="(max-width: 1152px) 100vw, 1152px"
-                priority={i === 0}
+                loading={eagerFirst && i === 0 ? "eager" : "lazy"}
+                fetchPriority={eagerFirst && i === 0 ? "high" : undefined}
                 draggable={false}
               />
             </div>

@@ -32,7 +32,8 @@ export function HomeHero() {
             alt="Instalații climatizare pe clădire"
             fill
             className="object-cover"
-            priority
+            loading="eager"
+            fetchPriority="high"
             sizes="(max-width: 1024px) 100vw, 480px"
           />
         </div>
