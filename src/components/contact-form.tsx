@@ -1,6 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import { site } from "@/lib/site";
+
+/*
+ * Site-ul nu are backend de trimitere: formularul compune un e-mail către
+ * adresa firmei și deschide aplicația de e-mail a vizitatorului (mailto).
+ * Înainte, mesajul era doar marcat „trimis” local și se pierdea.
+ */
+function buildMailto(data: FormData): string {
+  const name = String(data.get("name") ?? "").trim();
+  const phone = String(data.get("phone") ?? "").trim();
+  const message = String(data.get("message") ?? "").trim();
+  const subject = `Cerere ofertă de pe site — ${name}`;
+  const body = `Nume: ${name}\nTelefon: ${phone}\n\n${message}`;
+  return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -10,6 +25,7 @@ export function ContactForm() {
       className="surface space-y-4 p-6 sm:p-8"
       onSubmit={(e) => {
         e.preventDefault();
+        window.location.href = buildMailto(new FormData(e.currentTarget));
         setSent(true);
       }}
     >
@@ -46,7 +62,12 @@ export function ContactForm() {
       </label>
       {sent ? (
         <p className="text-sm text-text-soft" role="status">
-          Mulțumim. Pentru urgențe, sună direct — răspundem mai repede la telefon.
+          Am deschis aplicația de e-mail cu mesajul completat — apasă „Trimite” acolo.
+          Dacă nu s-a deschis, scrie-ne la{" "}
+          <a href={site.emailHref} className="font-medium text-cool hover:underline">
+            {site.email}
+          </a>{" "}
+          sau pe WhatsApp. Pentru urgențe, sună direct — răspundem mai repede la telefon.
         </p>
       ) : null}
       <button
